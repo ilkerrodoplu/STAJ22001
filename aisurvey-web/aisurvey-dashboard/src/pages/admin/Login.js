@@ -68,11 +68,15 @@ const Login = () => {
     const handleSubmit = async (e) => {
         e.preventDefault();
 
+        // Baştaki/sondaki boşluk (kopyala-yapıştır, otomatik tamamlama) e-postayı
+        // geçersiz kılmasın: doğrulama ve istek kırpılmış adresle yapılır.
+        const email = formValues.email.trim();
+
         // Form doğrulama
         const newErrors = {};
-        if (!formValues.email) {
+        if (!email) {
             newErrors.email = 'E-posta gereklidir';
-        } else if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(formValues.email)) {
+        } else if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
             newErrors.email = 'Geçerli bir e-posta adresi girin';
         }
 
@@ -88,10 +92,10 @@ const Login = () => {
         setFormSubmitting(true);
 
         try {
-            console.log('Login attempt for:', formValues.email);
+            console.log('Login attempt for:', email);
 
             // AuthContext üzerinden login
-            const result = await login(formValues.email, formValues.password);
+            const result = await login(email, formValues.password);
 
             // Kalan hak yalnızca hatalı şifre yanıtında döner; kilitte ya da
             // başka bir hatada gösterilecek bir sayı yok, temizlenir.
@@ -108,7 +112,7 @@ const Login = () => {
                 // Kapatılmış hesap: kalan süre ve geri alma ekranına yönlendir
                 navigate('/admin/account-closed', {
                     state: {
-                        email: formValues.email,
+                        email,
                         password: formValues.password,
                         deleteAt: result.data.deleteAt,
                         daysLeft: result.data.daysLeft

@@ -16,6 +16,11 @@ public class LoginRequest {
     @Email(message = "Email must be valid")
     private String email;
 
+    /** Baştaki/sondaki boşluk (kopyala-yapıştır) adresi geçersiz kılmasın; doğrulamadan önce kırpılır. */
+    public void setEmail(String email) {
+        this.email = email == null ? null : email.trim();
+    }
+
     @NotBlank(message = "Password is required")
     private String password;
 }

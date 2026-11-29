@@ -34,6 +34,11 @@ public class CompanyDto {
     @NotBlank(message = "Email gereklidir")
     private String email;
 
+    /** Baştaki/sondaki boşluk (kopyala-yapıştır) adresi geçersiz kılmasın; doğrulamadan önce kırpılır. */
+    public void setEmail(String email) {
+        this.email = email == null ? null : email.trim();
+    }
+
     @NotBlank(message = "Website gereklidir")
     @Pattern(regexp = "^(https?://)?(www\\.)?[a-zA-Z0-9-]+(\\.[a-zA-Z]{2,})+(/.*)?$",
             message = "Geçersiz website formatı")

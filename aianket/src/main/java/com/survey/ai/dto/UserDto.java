@@ -24,6 +24,11 @@ public class UserDto {
     @NotBlank(message = "Email gereklidir")
     private String email;
 
+    /** Baştaki/sondaki boşluk (kopyala-yapıştır) adresi geçersiz kılmasın; doğrulamadan önce kırpılır. */
+    public void setEmail(String email) {
+        this.email = email == null ? null : email.trim();
+    }
+
     @NotBlank(message = "Şifre gereklidir")
     @Size(min = PasswordRules.MIN_LENGTH, max = PasswordRules.MAX_LENGTH,
             message = PasswordRules.LENGTH_MESSAGE)

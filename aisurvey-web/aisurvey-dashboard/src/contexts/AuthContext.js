@@ -75,7 +75,7 @@ export const AuthProvider = ({ children }) => {
             console.log('Login isteği gönderiliyor:', email);
 
             const response = await axios.post(`${API_URL}/auth/login`, {
-                email,
+                email: email?.trim(),
                 password
             }, {
                 headers: {
@@ -141,7 +141,7 @@ export const AuthProvider = ({ children }) => {
         try {
             setLoading(true);
 
-            const response = await axios.post(`${API_URL}/auth/reactivate`, { email, password });
+            const response = await axios.post(`${API_URL}/auth/reactivate`, { email: email?.trim(), password });
 
             if (!response.data || !response.data.token) {
                 throw new Error('Geçersiz yanıt formatı');

@@ -57,7 +57,7 @@ public class AuthController {
 
     @PostMapping("/forgot-password")
     public ResponseEntity<Void> forgotPassword(@RequestParam String email) {
-        authService.sendPasswordResetEmail(email);
+        authService.sendPasswordResetEmail(email.trim());
         return ResponseEntity.ok().build();
     }
 

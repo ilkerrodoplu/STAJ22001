@@ -22,7 +22,7 @@ const ForgotPassword = () => {
     const handleSubmit = async (e) => {
         e.preventDefault();
 
-        if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+        if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email.trim())) {
             setError('Geçerli bir e-posta adresi girin');
             return;
         }
@@ -30,7 +30,7 @@ const ForgotPassword = () => {
         setSubmitting(true);
         setError(null);
         try {
-            await axios.post(`${API_URL}/auth/forgot-password`, null, { params: { email } });
+            await axios.post(`${API_URL}/auth/forgot-password`, null, { params: { email: email.trim() } });
             // Adres kayıtlı olmasa da aynı mesaj gösterilir; kimin kayıtlı
             // olduğu buradan öğrenilmemeli.
             setSent(true);

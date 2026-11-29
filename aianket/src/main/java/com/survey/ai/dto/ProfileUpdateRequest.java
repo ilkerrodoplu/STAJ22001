@@ -22,6 +22,11 @@ public class ProfileUpdateRequest {
     @NotBlank(message = "Email gereklidir")
     private String email;
 
+    /** Baştaki/sondaki boşluk (kopyala-yapıştır) adresi geçersiz kılmasın; doğrulamadan önce kırpılır. */
+    public void setEmail(String email) {
+        this.email = email == null ? null : email.trim();
+    }
+
     @NotBlank(message = "Telefon gereklidir")
     // 444'lü çağrı merkezi hatları 7 hanedir, alt sınır buna göre.
     @Pattern(regexp = "^\\+?[0-9]{7,15}$", message = "Geçersiz telefon numarası")
